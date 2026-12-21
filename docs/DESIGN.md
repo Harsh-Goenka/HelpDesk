@@ -14,7 +14,7 @@ So the work went into the server first. Each of those questions has one place in
 
 ## 2. Architecture
 
-![The browser loads the app from GitHub Pages and talks to the API on Render, which uses MongoDB Atlas and Gmail](diagrams/architecture.svg)
+![The browser loads the app from GitHub Pages and talks to the API on Vercel, which uses MongoDB Atlas and Gmail](diagrams/architecture.svg)
 
 | Part | Built with | Responsible for |
 |---|---|---|
@@ -76,7 +76,7 @@ The website sends a random key with each form. The API stores the key before doi
 - **Failed requests are forgotten**, so they can be tried again.
 - **Keys delete themselves** after 24 hours.
 
-They are kept in the database and not in memory, so they survive a restart and would work with more than one server.
+They are kept in the database and not in memory, so they survive a restart and work when several copies of the API are running.
 
 ## 8. Security
 
@@ -89,7 +89,7 @@ They are kept in the database and not in memory, so they survive a restart and w
 | **Hash sent by mistake** | Queries leave the hash out, and it is removed again before any answer is sent |
 | **Invite link in server logs** | The secret comes after `#`, which browsers do not send to servers |
 | **Misuse of the public demo admin** | Demo accounts cannot send invites |
-| **Too many requests** | 60 a minute for each network address |
+| **Too many requests** | 60 a minute for each network address, on each running copy of the API |
 
 ## 9. What was wrong before, and what it taught me
 
@@ -113,7 +113,7 @@ An earlier version had these problems. Each one is fixed and has a test.
 | No deadlines | Response targets, with late tickets passed to an admin |
 | No record of who changed what | An activity log on each ticket |
 | Text only | File attachments |
-| The request limit is counted in one server's memory | A shared store before adding a second server |
+| Each running copy of the API counts requests on its own | One shared counter for all copies |
 | A forgotten password cannot be reset | A reset link, built like the invite link |
 | A login stays valid for 30 days even if the password changes | Sessions that can be ended |
 

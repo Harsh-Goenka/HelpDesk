@@ -23,7 +23,7 @@ jobs:
       - run: npm ci && npm run build:pages
         working-directory: client
         env:
-          VITE_API_URL: https://helpdesk-api-harsh.onrender.com
+          VITE_API_URL: https://helpdesk-api-harsh.vercel.app
       - run: npm ci && node build.mjs ../../client/dist/docs
         working-directory: docs/web
       - uses: actions/upload-pages-artifact@v3

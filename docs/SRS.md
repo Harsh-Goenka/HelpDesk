@@ -52,7 +52,7 @@ HelpDesk puts every request in one list. Each has one owner, one status and one 
 | Q2 | Safe edits | If several people change a ticket at once, no change is lost silently | Test |
 | Q3 | Safe retries | A double click or a resent request creates one ticket | Test |
 | Q4 | Secrecy | Password hashes never leave the server, and passwords are never emailed | Test |
-| Q5 | Fair use | Each network address gets 60 requests a minute | Manual |
+| Q5 | Fair use | Each network address gets 60 requests a minute from each running copy of the API | Manual |
 | Q6 | Clear errors | Every error is a short message. Technical details stay in the server log | Test |
 | Q7 | Cost | The demo runs on free plans | Manual |
 
@@ -60,7 +60,7 @@ HelpDesk puts every request in one list. Each has one owner, one status and one 
 
 - Uses MongoDB, Express, React and Node.js.
 - Works in current versions of Chrome, Edge, Firefox and Safari.
-- The free server sleeps when nobody uses it. The first visit after that can take about a minute.
+- The free host starts the API when it is needed, so the first request after a quiet time takes a little longer.
 
 ## 6. Not included
 

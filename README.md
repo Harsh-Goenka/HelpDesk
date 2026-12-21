@@ -4,7 +4,7 @@
 
 [Open the app](https://harsh-goenka.github.io/HelpDesk/) | [Read the documentation](https://harsh-goenka.github.io/HelpDesk/docs/) | [Requirements (SRS)](docs/SRS.md) | [System design](docs/DESIGN.md)
 
-The login page has a demo user, agent and admin. The free server sleeps when unused, so the first login can take about a minute.
+The login page has a demo user, agent and admin.
 
 ![An agent's view of a ticket, with the controls, the description and a comment](docs/images/ticket.png)
 
@@ -25,7 +25,7 @@ The login page has a demo user, agent and admin. The free server sleeps when unu
 
 ## How it fits together
 
-![The browser loads the app from GitHub Pages and talks to the API on Render, which uses MongoDB Atlas and Gmail](docs/diagrams/architecture.svg)
+![The browser loads the app from GitHub Pages and talks to the API on Vercel, which uses MongoDB Atlas and Gmail](docs/diagrams/architecture.svg)
 
 **Website:** React 19, React Router, Tailwind CSS 4, Vite. **API:** Node.js, Express 5, Mongoose. **Database:** MongoDB.
 
