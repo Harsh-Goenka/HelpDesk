@@ -31,10 +31,12 @@ function LoginPage() {
       });
 
       login(response.data);
-      console.log("Login successful!");
       navigate("/");
     } catch (error) {
-      setError("Login failed. Please check your credentials.");
+      setError(
+        error.response?.data?.message ||
+          "The server did not answer. It may be waking up, so try again in a minute."
+      );
       console.error(error);
     } finally {
       setLoading(false);

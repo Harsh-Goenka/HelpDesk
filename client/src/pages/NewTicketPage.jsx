@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useRef, useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 
@@ -12,8 +12,12 @@ function NewTicketPage() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  // The same key is sent if the same form is submitted again, so a double click
+  // or a retry on a bad connection creates one ticket.
+  const requestKey = useRef(crypto.randomUUID());
 
   const onChange = (e) => {
+    requestKey.current = crypto.randomUUID();
     setFormData((prevState) => ({
       ...prevState,
       [e.target.name]: e.target.value,
@@ -29,8 +33,8 @@ function NewTicketPage() {
     try {
       await axios.post(`${API_URL}`, formData, {
         withCredentials: true,
+        headers: { "Idempotency-Key": requestKey.current },
       });
-      console.log("Ticket created successfully!");
       navigate("/tickets");
     } catch (error) {
       console.error("Failed to create ticket", error);
@@ -241,7 +245,7 @@ function NewTicketPage() {
         <p>
           Need immediate assistance?{" "}
           <a
-            href="mailto:lakshyagupta916640@gmail.com"
+            href="mailto:harshgoenkawork@gmail.com"
             className="text-blue-600 hover:text-blue-700 font-medium transition-colors">
             Contact us directly
           </a>

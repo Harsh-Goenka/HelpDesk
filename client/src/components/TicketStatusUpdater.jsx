@@ -24,7 +24,6 @@ function TicketStatusUpdater({ ticket, onTicketUpdate, user }) {
         `${API_URL}/${ticket._id}`,
         {
           status: newStatus,
-          assignedTo: user._id,
           version: ticket.version,
         },
         { withCredentials: true }
@@ -56,10 +55,6 @@ function TicketStatusUpdater({ ticket, onTicketUpdate, user }) {
             d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
           />
         </svg>
-        {/* Note: Using text-slate-900 to contrast against light background, 
-            or text-white if this sits in a dark container. 
-            Based on TicketAssignment sitting in Agent Controls (light), 
-            I am using slate-900 for better visibility, though TicketAssignment used white. */}
         <h4 className="text-sm font-semibold text-slate-700">Update Status</h4>
       </div>
 

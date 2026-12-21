@@ -1,4 +1,4 @@
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useRef, useState, useContext } from "react";
 import axios from "axios";
 import { useParams, Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
@@ -13,6 +13,7 @@ function TicketDetailPage() {
   const [error, setError] = useState(null);
   const [commentText, setCommentText] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const requestKey = useRef(crypto.randomUUID());
   const { user } = useContext(AuthContext);
   const { id } = useParams();
 
@@ -42,13 +43,17 @@ function TicketDetailPage() {
       await axios.post(
         `${API_URL}/${id}/comments`,
         { text: commentText },
-        { withCredentials: true }
+        {
+          withCredentials: true,
+          headers: { "Idempotency-Key": requestKey.current },
+        }
       );
+      requestKey.current = crypto.randomUUID();
       setCommentText("");
       fetchTicket();
     } catch (error) {
       console.error("Failed to add comment", error);
-      alert("Error adding comment.");
+      alert(error.response?.data?.message || "Error adding comment.");
     } finally {
       setIsSubmitting(false);
     }
@@ -252,7 +257,8 @@ function TicketDetailPage() {
                       d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                     />
                   </svg>
-                  User {comment.user}
+                  {comment.user?.name || "Deleted user"}
+                  {comment.user?.role && comment.user.role !== "user" && ` (${comment.user.role})`}
                   <span className="mx-2">•</span>
                   {new Date(comment.createdAt).toLocaleString("en-US", {
                     year: "numeric",
@@ -298,7 +304,10 @@ function TicketDetailPage() {
             <form onSubmit={onCommentSubmit} className="space-y-4">
               <textarea
                 value={commentText}
-                onChange={(e) => setCommentText(e.target.value)}
+                onChange={(e) => {
+                  requestKey.current = crypto.randomUUID();
+                  setCommentText(e.target.value);
+                }}
                 placeholder="Type your comment here..."
                 rows={4}
                 required

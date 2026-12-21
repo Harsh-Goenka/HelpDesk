@@ -8,14 +8,13 @@ function CreateAgentPage() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    password: "",
     role: "agent",
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const { name, email, password, role } = formData;
+  const { name, email, role } = formData;
 
   const onChange = (e) => {
     setFormData((prevState) => ({
@@ -34,7 +33,9 @@ function CreateAgentPage() {
       await axios.post(API_URL, formData, { withCredentials: true });
       navigate("/");
     } catch (error) {
-      setError("Failed to create agent/admin. Please check the details.");
+      setError(
+        error.response?.data?.message || "Could not send the invite. Please try again."
+      );
       console.error(error);
     } finally {
       setLoading(false);
@@ -145,28 +146,9 @@ function CreateAgentPage() {
             />
           </div>
 
-          {/* Password Field */}
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-slate-700 mb-2">
-              Password
-            </label>
-            <input
-              id="password"
-              type="password"
-              name="password"
-              value={password}
-              onChange={onChange}
-              placeholder="Create a secure password"
-              required
-              minLength={6}
-              className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:border-transparent transition-all duration-300 outline-none hover:border-slate-400"
-            />
-            <p className="mt-1.5 text-xs text-slate-500">
-              Must be at least 6 characters long
-            </p>
-          </div>
+          <p className="text-sm text-slate-600">
+            They will get an email with a link to set their own password.
+          </p>
 
           {/* Role Selection */}
           <div>

@@ -49,7 +49,6 @@ function TicketAssignment({ ticket, onTicketUpdate }) {
         },
         { withCredentials: true }
       );
-      console.log("Ticket assigned successfully!");
       onTicketUpdate(response.data);
     } catch (error) {
       console.error("Failed to assign ticket", error);

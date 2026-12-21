@@ -30,12 +30,10 @@ function RegisterPage() {
     setError("");
 
     try {
-      console.log(formData);
       await axios.post(API_URL, formData);
-      console.log("Registration successful! Please log in.");
       navigate("/login");
     } catch (error) {
-      setError("Registration failed. The email might already be in use.");
+      setError(error.response?.data?.message || "Registration failed. Please try again.");
       console.error(error);
     } finally {
       setLoading(false);

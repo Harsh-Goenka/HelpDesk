@@ -1,14 +1,15 @@
 {
-  "name": "client",
+  "name": "helpdesk-client",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "author": "Lakshya Gupta",
+  "author": "Harsh Goenka",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:pages": "vite build --base=/HelpDesk/ && cp dist/index.html dist/404.html"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.17",

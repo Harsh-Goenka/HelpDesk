@@ -171,7 +171,7 @@ function TicketsPage() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <h3 className="text-lg font-semibold text-slate-900 truncate">
-                            {ticket.title}
+                            <Link to={`/tickets/${ticket._id}`}>{ticket.title}</Link>
                           </h3>
                           <div className="flex items-center gap-4 mt-2 text-sm text-slate-600">
                             <span className="flex items-center">
