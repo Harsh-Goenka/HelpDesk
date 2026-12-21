@@ -1,0 +1,10 @@
+sequenceDiagram
+  participant A as Agent A
+  participant D as Database
+  participant B as Agent B
+  Note over A,B: Both opened the ticket at version 3
+  A->>D: Assign to me, if version is still 3
+  D-->>A: Saved. Now version 4
+  B->>D: Assign to me, if version is still 3
+  D-->>B: No match. Nothing written (409)
+  Note over B: Is told to refresh

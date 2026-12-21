@@ -1,0 +1,6 @@
+flowchart LR
+  S(["User opens<br/>a ticket"]) --> N["New"]
+  N -- "agent takes it or<br/>admin assigns it" --> A["Assigned"]
+  A -- "closed after<br/>a comment" --> C["Closed"]
+  C -- "admin reopens it" --> A
+  N -- "closed after a comment" --> C

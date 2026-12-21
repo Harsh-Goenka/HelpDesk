@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="author" content="Harsh Goenka">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M9 11h14v3a2 2 0 0 0 0 4v3H9v-3a2 2 0 0 0 0-4z' fill='white'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Hanken Grotesk";src:url(web/fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#14213d;--soft:#566178;--line:#dbe1ec;--wash:#f0f4fb;--link:#1d4ed8;--focus:#1d4ed8;--body:"Hanken Grotesk",system-ui,sans-serif;--display:var(--body)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.65 var(--body);}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:3px}
+.layout{max-width:1180px;margin:0 auto;padding:56px 32px 96px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:72px}
+.contents{position:sticky;top:32px;align-self:start;font-size:15px;line-height:1.4;max-height:calc(100vh - 64px);overflow:auto}
+.contents h2{font:600 15px/1.4 var(--body);margin:0 0 10px;color:var(--ink)}
+.contents ul{list-style:none;margin:0;padding:0}
+.contents a{display:block;padding:6px 0;color:var(--soft);text-decoration:none}
+.contents a:hover{color:var(--ink);text-decoration:underline}
+.contents a[aria-current]{color:var(--link);font-weight:600}
+article>*{max-width:720px}
+article>figure,article>.table{max-width:none}
+h2,h3{font-family:var(--display);color:var(--ink);text-wrap:balance}
+article h2{font-size:31px;line-height:1.2;font-weight:680;letter-spacing:-.018em;margin:72px 0 16px}
+article>h2:first-child{margin-top:0}
+article h3{font-size:20px;line-height:1.3;font-weight:650;margin:36px 0 10px}
+article p,article ul,article ol{margin:0 0 18px}
+article ul,article ol{padding-left:22px}
+article li{margin:6px 0}
+article li::marker{color:var(--soft)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.875em;background:var(--wash);padding:.12em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--wash);padding:18px 20px;border-radius:6px;overflow:auto;line-height:1.55}
+pre code{padding:0;background:none}
+figure{margin:30px 0 34px}
+figure a{display:block}
+figure img{display:block;width:100%;height:auto}
+.table{overflow-x:auto;margin:22px 0 32px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.5}
+th{text-align:left;font-weight:650;border-bottom:2px solid var(--ink);padding:0 20px 9px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:11px 20px 11px 0;vertical-align:top}
+td code{white-space:nowrap}
+sub{font-size:14.5px;line-height:1.55;vertical-align:baseline;color:var(--soft);display:block}
+.foot{border-top:1px solid var(--line)}
+.foot p{max-width:1180px;margin:0 auto;padding:26px 32px 40px;color:var(--soft);font-size:15px}
+.foot a{margin-right:22px}
+@media(max-width:900px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:36px;padding:36px 20px 64px}
+ .contents{position:static;max-height:none;padding-bottom:20px;border-bottom:1px solid var(--line)}
+ .contents ul{columns:2;column-gap:24px}
+ .contents a{padding:9px 0;break-inside:avoid}
+ article h2{font-size:26px;margin-top:56px}
+ .foot p{padding:22px 20px 36px}
+ .table table{min-width:560px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.contents,.demo,.foot{display:none}.layout{display:block;padding:0}}
+.top{background:#e4ecfb}
+.bar,.hero{max-width:1180px;margin:0 auto;padding:0 32px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding-top:20px;padding-bottom:20px;font-size:16px}
+.bar b{margin-right:auto;font-size:18px;font-weight:700}
+.bar a{color:var(--ink);text-decoration:none;padding:6px 0}
+.bar a:hover{text-decoration:underline}
+.bar a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.bar .open{background:var(--link);color:#fff;padding:8px 16px;border-radius:6px;font-weight:600}
+.hero{padding-top:44px;padding-bottom:60px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(34px,4.3vw,54px);line-height:1.07;letter-spacing:-.028em;font-weight:720;margin:0 0 20px;text-wrap:balance}
+.hero p.intro{font-size:19px;line-height:1.5;margin:0;max-width:34em;color:#33405c}
+.hero.solo{grid-template-columns:minmax(0,1fr)}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.desk{background:#fff;border:1px solid #b9c8e6;border-radius:8px;padding:18px;display:flex;flex-direction:column}
+.desk p{margin:0}
+.who{font-size:14.5px;color:var(--soft);padding-bottom:12px!important}
+.ticket{font-size:18px;font-weight:650;line-height:1.3;flex:1}
+.state{font-size:15px;line-height:1.4;padding:10px 0 16px!important;min-height:68px;color:var(--soft)}
+.state.won{color:#0b6b3a;font-weight:600}.state.lost{color:#b42318;font-weight:600}
+.demo button{font:600 16px/1 var(--body);min-height:44px;border-radius:6px;border:0;background:var(--link);color:#fff;cursor:pointer}
+.demo button:hover{background:#173fae}
+.demo button:disabled{background:#dfe5f0;color:#566178;cursor:default}
+.result{grid-column:1/-1;margin:2px 0 0;font-size:16px;line-height:1.5;min-height:48px}
+.demo .again{grid-column:1/-1;justify-self:start;background:none;color:var(--link);border:1px solid var(--link);padding:0 16px}
+.demo .again:hover{background:#fff}
+@media(max-width:900px){.bar,.hero{padding-left:20px;padding-right:20px}.hero{grid-template-columns:minmax(0,1fr);gap:32px;padding-top:24px;padding-bottom:40px}.bar b{flex-basis:100%}}
+@media(max-width:420px){.desk{padding:14px}.ticket{font-size:16.5px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <nav class="bar" aria-label="Pages">
+    <b>HelpDesk</b>
+    <a href="index.html" {{designCurrent}}>System design</a>
+    <a href="requirements.html" {{srsCurrent}}>Requirements</a>
+    <a href="{{repo}}">Code</a>
+    <a class="open" href="../">Open the app</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>{{heading}}</h1>
+      <p class="intro">{{intro}}</p>
+    </div>
+    {{demo}}
+  </div>
+</header>
+<div class="layout">
+  <nav class="contents" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+        {{contents}}
+    </ul>
+  </nav>
+  <main><article>
+{{content}}
+  </article></main>
+</div>
+<footer class="foot"><p><a href="../">Open the app</a><a href="{{repo}}">Code on GitHub</a><a href="https://github.com/Harsh-Goenka">Harsh Goenka</a></p></footer>
+<script>
+const links = [...document.querySelectorAll(".contents a")];
+const heads = links.map((a) => document.getElementById(a.hash.slice(1)));
+const mark = () => {
+  let i = heads.findLastIndex((h) => h.getBoundingClientRect().top < 140);
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) i = heads.length - 1;
+  links.forEach((a, n) => (n === i ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+};
+addEventListener("scroll", mark, { passive: true });
+mark();
+</script>
+</body>
+</html>

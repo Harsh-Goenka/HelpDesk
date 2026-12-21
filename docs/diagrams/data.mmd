@@ -1,0 +1,28 @@
+erDiagram
+  USER ||--o{ TICKET : opens
+  USER |o--o{ TICKET : "is assigned"
+  TICKET ||--o{ COMMENT : contains
+  USER ||--o{ COMMENT : writes
+  USER {
+    string name
+    string email UK
+    string password "bcrypt hash"
+    string role "user, agent or admin"
+    string inviteHash "only while invited"
+  }
+  TICKET {
+    string title
+    string description
+    string status "new, assigned or closed"
+    number version "goes up on every change"
+  }
+  COMMENT {
+    string text
+    date createdAt
+  }
+  REQUEST_KEY {
+    string scope UK "user + route + key"
+    string requestHash
+    json body "saved answer"
+    date createdAt "deleted after 24 h"
+  }

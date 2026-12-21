@@ -1,0 +1,8 @@
+{
+  "name": "helpdesk-docs",
+  "private": true,
+  "type": "module",
+  "author": "Harsh Goenka",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "marked": "^16.0.0" }
+}

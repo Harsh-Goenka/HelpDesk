@@ -1,0 +1,5 @@
+flowchart LR
+  B["Browser<br/>React app"] -- "page files" --- P["GitHub Pages<br/>static hosting"]
+  B -- "JSON + login cookie" --> A["API on Render<br/>Node.js, Express 5"]
+  A -- "tickets, users,<br/>request keys" --> M[("MongoDB Atlas")]
+  A -- "invite links" --> G["Gmail SMTP"]

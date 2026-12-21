@@ -1,0 +1,51 @@
+<div class="demo" id="demo">
+  <div class="desk">
+    <p class="who">Asha's screen</p>
+    <p class="ticket">Projector in room 204 is not working</p>
+    <p class="state" data-state="0">Unassigned, version 3</p>
+    <button type="button" data-agent="0">Take ticket</button>
+  </div>
+  <div class="desk">
+    <p class="who">Ravi's screen</p>
+    <p class="ticket">Projector in room 204 is not working</p>
+    <p class="state" data-state="1">Unassigned, version 3</p>
+    <button type="button" data-agent="1">Take ticket</button>
+  </div>
+  <p class="result" id="result" role="status">Try it: take the ticket on one screen, then on the other.</p>
+  <button type="button" class="again" id="again" hidden>Start again</button>
+</div>
+<script>
+  {
+    // A small model of the real rule: save only if the version has not changed.
+    const names = ["Asha", "Ravi"];
+    const demo = document.getElementById("demo");
+    const say = (text) => (document.getElementById("result").textContent = text);
+    const again = document.getElementById("again");
+    const buttons = [...demo.querySelectorAll("[data-agent]")];
+    const states = [...demo.querySelectorAll("[data-state]")];
+    let ticket;
+    const reset = () => {
+      ticket = { version: 3, owner: null };
+      states.forEach((s) => { s.textContent = "Unassigned, version 3"; s.className = "state"; });
+      buttons.forEach((b) => (b.disabled = false));
+      again.hidden = true;
+    };
+    buttons.forEach((button, me) => button.addEventListener("click", () => {
+      const seen = 3;
+      button.disabled = true;
+      if (ticket.version === seen) {
+        ticket = { version: 4, owner: me };
+        states[me].textContent = "Assigned to you, version 4";
+        states[me].className = "state won";
+        say(`Saved. ${names[1 - me]}'s screen still shows version 3. Now try to take it there.`);
+      } else {
+        states[me].textContent = `Refused (409). ${names[ticket.owner]} has it`;
+        states[me].className = "state lost";
+        say(`${names[me]} saw version 3, but the ticket is at version 4. Nothing was overwritten.`);
+        again.hidden = false;
+      }
+    }));
+    again.addEventListener("click", () => { reset(); say("Try it: take the ticket on one screen, then on the other."); buttons[0].focus(); });
+    reset();
+  }
+</script>
