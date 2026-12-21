@@ -12,7 +12,7 @@ if (!new URL(url).pathname.endsWith("_test")) {
     throw new Error("TEST_MONGO_URL must point to a database whose name ends in _test.");
 }
 
-export const { default: app } = await import("../app.js");
+export const { default: app } = await import("../api.js");
 export const { default: User } = await import("../models/userModel.js");
 export const { default: Ticket } = await import("../models/ticketModel.js");
 export const { default: IdempotencyKey } = await import("../models/idempotencyModel.js");
