@@ -1,27 +1,24 @@
-import jwt from 'jsonwebtoken';
-import User from '../models/userModel.js';
+import jwt from "jsonwebtoken";
+import User from "../models/userModel.js";
 
 export const protect = async (req, res, next) => {
-    const token = req.cookies.token;
-
-    if (token) {
-        try {
-            const decoded = jwt.verify(token, process.env.JWT_SECRET);
-            req.user = await User.findById(decoded.id).select('-password');
-            next();
-        } catch (error) {
-            console.error(error);
-            res.status(401).json({ message: 'Not authorized, token failed' });
-        }
-    } else {
-        res.status(401).json({ message: 'Not authorized, no token' });
+    let id;
+    try {
+        ({ id } = jwt.verify(req.cookies.token, process.env.JWT_SECRET));
+    } catch {
+        return res.status(401).json({ message: "Please log in." });
     }
+    req.user = await User.findById(id);
+    if (!req.user) return res.status(401).json({ message: "Please log in." });
+    next();
 };
 
 export const admin = (req, res, next) => {
-    if (req.user && req.user.role === 'admin') {
-        next();
-    } else {
-        res.status(401).json({ message: 'Not authorized as an admin' });
-    }
+    if (req.user.role === "admin") return next();
+    res.status(403).json({ message: "Only admins can do this." });
+};
+
+export const staff = (req, res, next) => {
+    if (req.user.role === "admin" || req.user.role === "agent") return next();
+    res.status(403).json({ message: "Only agents and admins can do this." });
 };

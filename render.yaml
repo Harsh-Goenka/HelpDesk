@@ -1,0 +1,24 @@
+# Creates the API on Render's free plan. Render asks for the values marked `sync: false`.
+services:
+  - type: web
+    name: helpdesk-api-harsh
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        value: https://harsh-goenka.github.io/HelpDesk
+      - key: SALT
+        value: "10"
+      - key: DEMO
+        value: "true"
+      - key: NODE_VERSION
+        value: "22"

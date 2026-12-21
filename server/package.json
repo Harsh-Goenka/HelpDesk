@@ -1,17 +1,17 @@
 {
-  "name": "server",
+  "name": "helpdesk-server",
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
     "dev": "nodemon index.js",
     "start": "node index.js"
   },
   "keywords": [],
-  "author": "Lakshya Gupta",
+  "author": "Harsh Goenka",
   "license": "ISC",
-  "description": "",
+  "description": "API for the HelpDesk ticketing system",
   "dependencies": {
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
@@ -21,10 +21,10 @@
     "express-rate-limit": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.19.0",
-    "nodemailer": "^7.0.10",
-    "uuid": "^13.0.0"
+    "nodemailer": "^7.0.10"
   },
   "devDependencies": {
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.10",
+    "supertest": "^7.3.2"
   }
 }

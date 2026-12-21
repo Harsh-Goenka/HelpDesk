@@ -1,50 +1,23 @@
-import nodemailer from 'nodemailer';
-import * as dotenv from "dotenv";
-dotenv.config();
-
-
-
+import nodemailer from "nodemailer";
 
 export const transporter = nodemailer.createTransport({
     host: "smtp.gmail.com",
     port: 465,
     secure: true,
-    auth: {
-        user: process.env.EMAIL,
-        pass: process.env.EMAIL_PASSWORD,
-    },
+    auth: { user: process.env.EMAIL, pass: process.env.EMAIL_PASSWORD },
 });
 
+const escapeHtml = (text) =>
+    text.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-
-export async function mailer(email, username, password, role) {
-    if (!email || !username || !password || !role) {
-        throw new Error("Missing required parameters for sending login details.");
-    }
-
-    const html = `
-        <p>Welcome!</p>
-        <p>Your account has been created. Below are your login credentials — keep them confidential:</p>
-        <ul>
-            <li><strong>Username:</strong> ${username}</li>
-            <li><strong>Password:</strong> ${password}</li>
-            <li><strong>Role:</strong> ${role}</li>
-        </ul>
-        <p>Do NOT share these with anyone.</p>
-    `;
-
+// Sends a link to set a password. The password itself is never emailed.
+export function sendInvite({ email, name, role, token, hours }) {
+    const link = `${process.env.CLIENT_URL}/set-password#${token}`;
     return transporter.sendMail({
-        from: `"No-Reply" <${process.env.EMAIL}>`,
+        from: `"HelpDesk" <${process.env.EMAIL}>`,
         to: email,
-        subject: "Your Login Credentials",
-        text:
-            `Your account has been created.
-            Username: ${username}
-            Password: ${password}
-            Role: ${role}
-
-            Do NOT share these details with anyone.`,
-        html,
+        subject: "Set up your HelpDesk account",
+        text: `Hi ${name},\n\nYou have been added to HelpDesk as ${role}. Set your password here:\n${link}\n\nThe link works once and expires in ${hours} hours.`,
+        html: `<p>Hi ${escapeHtml(name)},</p><p>You have been added to HelpDesk as ${role}.</p><p><a href="${link}">Set your password</a></p><p>The link works once and expires in ${hours} hours.</p>`,
     });
 }
-

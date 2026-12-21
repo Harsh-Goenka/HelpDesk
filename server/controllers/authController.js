@@ -1,85 +1,59 @@
-import User from '../models/userModel.js';
-import jwt from 'jsonwebtoken';
-import bcrypt from 'bcrypt';
+import bcrypt from "bcrypt";
+import User from "../models/userModel.js";
+import { cookieOptions, hash, setSessionCookie } from "../utils/tokens.js";
 
-const generateToken = (id) => {
-    return jwt.sign({ id }, process.env.JWT_SECRET, {
-        expiresIn: '30d',
-    });
-};
-
-
+const isText = (...values) => values.every((v) => typeof v === "string" && v.trim());
+const MIN_PASSWORD = 6;
 
 export const registerUser = async (req, res) => {
-    try {
-        const { name, email, password } = req.body;
-
-        if (!name || !email || !password) {
-            return res.status(400).json({ message: 'Please fill all required fields.' });
-        }
-
-        const userExists = await User.findOne({ email });
-        if (userExists) {
-            return res.status(400).json({ message: 'User with this email already exists.' });
-        }
-
-        const user = await User.create({ name, email, password, role: 'user' });
-        const token = generateToken(user._id);
-        res.cookie('token', token, {
-            httpOnly: true,
-            secure: true,
-            sameSite: 'none',
-            domain: undefined,
-            maxAge: 30 * 24 * 60 * 60 * 1000
-        }).status(201).json(user);
-    } catch (error) {
-        res.status(500).json({ message: 'Server Error', error: error.message });
+    const { name, email, password } = req.body ?? {};
+    if (!isText(name, email, password)) {
+        return res.status(400).json({ message: "Please fill all required fields." });
     }
+    if (password.length < MIN_PASSWORD) {
+        return res.status(400).json({ message: `Password must be at least ${MIN_PASSWORD} characters.` });
+    }
+    if (await User.exists({ email: email.trim() })) {
+        return res.status(400).json({ message: "User with this email already exists." });
+    }
+    // The role is never read from the request, so nobody can sign up as an admin.
+    const user = await User.create({ name, email, password, role: "user" });
+    setSessionCookie(res, user._id).status(201).json(user);
 };
-
 
 export const loginUser = async (req, res) => {
-    try {
-        const { email, password } = req.body;
-        if (!email || !password) {
-            return res.status(400).json({ message: "email and password required" });
-        }
-        const user = await User.findOne({ email });
-        if (user && (await bcrypt.compare(password, user.password))) {
-            const { _id, name, role } = user;
-            const token = generateToken(user._id);
-            res.cookie('token', token, {
-                httpOnly: true,
-                secure: true,
-                sameSite: 'none',
-                domain: undefined,
-                maxAge: 30 * 24 * 60 * 60 * 1000
-            }).status(200).json({
-                _id, name, email, role,
-                token: generateToken(user._id),
-            });
-        } else {
-            res.status(401).json({ message: 'Invalid email or password.' });
-        }
-    } catch (error) {
-        console.log(error);
-        res.status(500).json({ message: 'Server Error', error: error.message });
+    const { email, password } = req.body ?? {};
+    if (!isText(email, password)) {
+        return res.status(400).json({ message: "Email and password are required." });
     }
-};
-export const getMe = async (req, res) => {
-    res.status(200).json(req.user);
+    const user = await User.findOne({ email: email.trim() }).select("+password");
+    if (!user || !(await bcrypt.compare(password, user.password))) {
+        return res.status(401).json({ message: "Invalid email or password." });
+    }
+    setSessionCookie(res, user._id).json(user);
 };
 
-export const logout = (req, res) => {
-    const cookieOptions = {
-        httpOnly: true,
-        secure: true,
-        sameSite: 'none',
-        domain: undefined
-    };
+// Finishes an invitation: the new agent picks a password that only they know.
+export const setPassword = async (req, res) => {
+    const { token, password } = req.body ?? {};
+    if (!isText(token, password) || password.length < MIN_PASSWORD) {
+        return res.status(400).json({ message: `Password must be at least ${MIN_PASSWORD} characters.` });
+    }
+    // Clearing the invite in the same step means a link works once, even if opened twice.
+    const user = await User.findOneAndUpdate(
+        { inviteHash: hash(token), inviteExpires: { $gt: new Date() } },
+        { $unset: { inviteHash: 1, inviteExpires: 1 } },
+        { new: true }
+    );
+    if (!user) {
+        return res.status(400).json({ message: "This link is invalid or has expired. Ask an admin for a new one." });
+    }
+    user.password = password;
+    await user.save();
+    setSessionCookie(res, user._id).json(user);
+};
 
-    return res
-        .clearCookie("token", cookieOptions)
-        .status(200)
-        .json({ message: "Logout successful." });
-}
+export const getMe = (req, res) => res.json(req.user);
+
+export const logout = (req, res) =>
+    res.clearCookie("token", cookieOptions).json({ message: "Logout successful." });
